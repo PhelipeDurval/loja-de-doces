@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoceGestão</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body><header><a class="marca" href="/">DoceGestão</a><nav>
+<a href="/">Loja</a>
+{% if session.papel == 'cliente' %}<a href="/meus-pedidos">Meus pedidos</a>{% elif session.papel == 'admin' %}<a href="/admin">Administração</a>{% else %}<a href="/entrar">Entrar</a><a href="/cadastro">Criar conta</a>{% endif %}
+{% if session.papel %}<form method="post" action="/sair"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Sair</button></form>{% endif %}
+</nav></header><main>
+{% for m in get_flashed_messages() %}<p role="alert">{{ m }}</p>{% endfor %}
+{% block c %}{% endblock %}</main>
+<footer><a href="/admin/entrar">Área do administrador</a></footer>

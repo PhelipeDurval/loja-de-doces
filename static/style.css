@@ -1,0 +1,11 @@
+*{box-sizing:border-box}body{margin:0;background:#fffafb;color:#3b1f2b;font:16px/1.5 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.8rem 4%;background:#4a1830}
+header a,footer a{color:#fff;text-decoration:none}nav{display:flex;gap:1.2rem;align-items:center}.marca{font:italic 1.8rem Georgia,serif}
+main{max-width:1000px;min-height:70vh;margin:auto;padding:1rem}h1,h2{font-family:Georgia,serif;line-height:1.15}
+.topo{background:#f7c6d4;border-radius:24px 24px 90px 24px;padding:3rem 2rem}.topo h1{font-size:clamp(2rem,6vw,3.4rem);max-width:14ch;margin:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+article{background:#fff;border:1px solid #f0cdd8;border-radius:16px;overflow:hidden;padding-bottom:1rem;text-align:center}img{width:100%;display:block}
+input,select,button{font:inherit;padding:.5rem;border:1px solid #d9aaba;border-radius:8px}button{background:#b8325f;color:#fff;cursor:pointer}
+input[type=number]{width:5rem}.cartao{display:grid;gap:.8rem;max-width:400px;margin:2rem auto}label{display:grid}.linha{display:flex;gap:.5rem}
+.pedido{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;border-bottom:1px solid #f0cdd8;padding:1rem 0}
+progress{width:180px;accent-color:#b8325f}[role=alert]{background:#fde8ee;padding:.7rem;border-radius:8px}footer{background:#4a1830;text-align:center;padding:1rem}

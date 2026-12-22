@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block c %}
+<section class="topo"><h1>Bolos, doces e fones num pedido só</h1><p>Escolha, peça e acompanhe o preparo pela sua conta.</p></section>
+{% for cat, itens in produtos|groupby('categoria') %}<h2>{{ cat }}</h2><div class="grade">
+{% for p in itens %}<article>
+<img src="{{ url_for('static', filename='img/%d.svg'|format(p.id)) }}" alt="{{ p.nome }}">
+<h3>{{ p.nome }}</h3><strong>{{ p.preco|reais }}</strong>
+<form method="post" action="/pedir/{{ p.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input type="number" name="qtd" value="1" min="1" max="500" aria-label="Quantidade"><button>Pedir</button></form>
+</article>{% endfor %}</div>{% endfor %}
+{% endblock %}

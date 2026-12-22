@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}<h2>Pedidos</h2>
+{% for p in pedidos %}<div class="pedido"><span><b>{{ p.nome }}</b><br>{{ p.endereco }}</span><span>{{ p.qtd }} × {{ p.produto }}<br>{{ p.total|reais }}</span>
+{% if p.whatsapp %}<a href="https://wa.me/55{{ p.telefone }}" target="_blank" rel="noopener">WhatsApp</a>{% else %}<span>{{ p.telefone }}</span>{% endif %}
+<form method="post" action="/admin/pedido/{{ p.id }}"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<input type="number" name="feito" value="{{ p.feito }}" min="0" max="{{ p.qtd }}" aria-label="Quantidade pronta">
+<select name="status" aria-label="Status">{% for s in STATUS %}<option {{ 'selected' if s == p.status }}>{{ s }}</option>{% endfor %}</select><button>Salvar</button></form></div>
+{% else %}<p>Nenhum pedido ainda.</p>{% endfor %}
+<h2>Clientes</h2>{% for c in clientes %}<div class="pedido"><b>{{ c.nome }}</b><span>CPF ***.{{ c.cpf[3:6] }}.{{ c.cpf[6:9] }}-**</span><span>{{ c.telefone }}</span><span>{{ c.endereco }}</span></div>{% else %}<p>Nenhum cliente cadastrado.</p>{% endfor %}{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h2>Meus pedidos</h2>
+{% for p in pedidos %}<div class="pedido"><b>{{ p.qtd }} × {{ p.produto }}</b><span>{{ p.total|reais }}</span><span>{{ p.status }}</span>
+<label>{{ p.feito }} de {{ p.qtd }} prontos<progress value="{{ p.feito }}" max="{{ p.qtd }}"></progress></label></div>
+{% else %}<p>Você ainda não fez pedidos. <a href="/">Ver a loja</a></p>{% endfor %}{% endblock %}

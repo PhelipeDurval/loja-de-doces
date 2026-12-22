@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block c %}
+<form method="post" class="cartao"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<h2>{{ {'cadastro':'Criar conta','cliente':'Entrar como cliente','admin':'Entrar como administrador'}[tipo] }}</h2>
+{% if tipo == 'cadastro' %}<label>Nome completo<input name="nome" required></label>
+<label>CPF<input name="cpf" inputmode="numeric" required></label>
+<label>Telefone com DDD<input name="telefone" type="tel" required></label>
+<label class="linha"><input type="checkbox" name="whatsapp"> Este número tem WhatsApp</label>
+<label>Endereço<input name="endereco" required></label>
+<p>Usamos esses dados apenas para identificar, contatar e entregar seus pedidos.</p>
+{% elif tipo == 'cliente' %}<label>CPF<input name="cpf" inputmode="numeric" required></label>
+{% else %}<label>Usuário<input name="usuario" required></label>{% endif %}
+<label>Senha<input name="senha" type="password" minlength="8" required></label>
+<button>{{ 'Criar conta' if tipo == 'cadastro' else 'Entrar' }}</button>
+{% if tipo == 'cliente' %}<a href="/cadastro">Não tenho cadastro</a>{% endif %}
+</form>{% endblock %}

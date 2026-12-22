@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS admins (id INTEGER PRIMARY KEY, usuario TEXT UNIQUE NOT NULL, senha TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS clientes (id INTEGER PRIMARY KEY, nome TEXT NOT NULL, cpf TEXT UNIQUE NOT NULL,
+  telefone TEXT NOT NULL, whatsapp INTEGER NOT NULL, endereco TEXT NOT NULL, senha TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS produtos (id INTEGER PRIMARY KEY, categoria TEXT, nome TEXT, preco INTEGER CHECK (preco > 0));
+CREATE TABLE IF NOT EXISTS pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes,
+  produto TEXT NOT NULL, qtd INTEGER NOT NULL, total INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'recebido', feito INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS auditoria (id INTEGER PRIMARY KEY, acao TEXT, em TEXT DEFAULT CURRENT_TIMESTAMP);
+INSERT OR IGNORE INTO produtos VALUES (1,'Bolos','Bolo de chocolate',8500);
+INSERT OR IGNORE INTO produtos VALUES (2,'Bolos','Bolo de morango',9500);
+INSERT OR IGNORE INTO produtos VALUES (3,'Bolos','Bolo de ninho',9000);
+INSERT OR IGNORE INTO produtos VALUES (4,'Doces','Brigadeiro',150);
+INSERT OR IGNORE INTO produtos VALUES (5,'Doces','Beijinho',150);
+INSERT OR IGNORE INTO produtos VALUES (6,'Doces','Bolo de pote',1000);
+INSERT OR IGNORE INTO produtos VALUES (7,'Fones','Fone com fio',2990);
+INSERT OR IGNORE INTO produtos VALUES (8,'Fones','Fone Bluetooth',8990);
+INSERT OR IGNORE INTO produtos VALUES (9,'Fones','Headset gamer',14990);
